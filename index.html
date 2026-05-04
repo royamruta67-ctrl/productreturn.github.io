@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Return Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛒 Product Return Prediction</h1>
+        <p>AI-based system to predict returns</p>
+
+        <form action="/predict" method="post">
+            <input type="number" name="price" placeholder="Product Price" required>
+            <input type="number" name="discount" placeholder="Discount (%)" required>
+            <input type="number" name="age" placeholder="Customer Age" required>
+
+            <select name="shipping">
+                <option value="Standard">Standard Shipping</option>
+                <option value="Express">Express Shipping</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                <h2>{{ prediction_text }}</h2>
+                <p>Probability: {{ probability }}%</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
